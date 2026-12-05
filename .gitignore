@@ -18,8 +18,3 @@ _to_delete/
 archive/*/out/
 # keep the small test data
 !tests/fixtures/*
-results/**
-!results/**/
-!results/**/*_touches.csv
-!results/**/*_stats.txt
-!results/**/*_sheet.jpg
