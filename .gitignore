@@ -1,0 +1,20 @@
+# environments and caches
+.venv/
+venv/
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+# big or private data
+videos/
+*.mp4
+*.mov
+out/
+out_*/
+models/*.pt
+*.pt
+*.onnx
+previews/
+_to_delete/
+archive/*/out/
+# keep the small test data
+!tests/fixtures/*

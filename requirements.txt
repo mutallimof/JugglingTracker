@@ -1,0 +1,10 @@
+# Core (everything except RTMPose runs with these)
+numpy>=1.24
+opencv-python>=4.8
+ultralytics>=8.3        # YOLO11 ball detector and fallback pose model (AGPL-3.0, see README "Third-party")
+
+# Best pose model (real toes and heels). Optional: without it the tracker falls back to yolo11m-pose.
+rtmlib>=0.0.13
+# Pick ONE of these, never both (plain onnxruntime overwrites the GPU build and RTMPose becomes ~10x slower):
+onnxruntime-gpu>=1.17   # NVIDIA GPU / Colab
+# onnxruntime>=1.17     # CPU only

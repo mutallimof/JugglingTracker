@@ -1,0 +1,33 @@
+# IMG_5745: 
+0.13 left thigh
+0.53 right thigh
+1.14 left thigh
+1.67 right thigh
+2.24 left thigh
+2.71 right thigh
+3.28 fake
+3.58 left thigh
+4.75 right thigh
+6.18 left foot
+6.95 right foot
+8.09 left foot
+9.53 right foot
+11.53 right foot
+12.84 left foot
+14.04 right foot
+15.68 right foot
+16.58 left thigh
+17.79 right foot
+18.92 left thigh
+20.13 right foot
+21.46 right thigh
+22.90 right foot
+24.64 right foot
+26.51 right foot
+28.92 right foot
+29.92 left foot
+30.79 right foot
+31.26 right foot
+32.16 head
+32.90 right foot
+

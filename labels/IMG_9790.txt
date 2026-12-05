@@ -1,0 +1,44 @@
+# IMG_9790:
+0.70 right foot
+1.33 right foot
+1.93 right foot
+2.40 left thigh
+2.83 right thigh
+3.53 left foot
+4.10 right foot
+4.57 left foot
+5.20 right thigh
+5.60 right foot
+6.37 left thigh
+6.77 right foot
+7.60 left thigh
+8.07 right foot
+8.97 right thigh
+9.64 left thigh
+10.10 right thigh
+10.64 left thigh
+11.14 right thigh
+11.77 left thigh
+12.40 right thigh
+13.14 left foot
+13.50 right foot
+14.07 left foot
+14.74 right foot
+15.37 chest
+15.77 right foot
+16.44 left foot
+17.04 right foot
+17.84 right foot
+18.27 left thigh
+18.91 right foot
+19.41 left thigh
+20.07 right foot
+20.71 right thigh
+21.41 right foot
+22.31 right foot
+23.24 right foot
+24.97 left foot
+25.54 right foot
+26.07 right foot
+27.04 head
+27.61 right foot
