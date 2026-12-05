@@ -1,0 +1,4 @@
+video              touches          best streak  drops  score vs your labels
+IMG_9790.mp4       45 (sure 27)     45           0      found 43/43, part 100%, kind 100%
+IMG_9789.mp4       26 (sure 19)     26           0      no labels
+IMG_5745.mp4       31 (sure 18)     25           1      no labels

@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Football Tracker: solo juggling analysis with computer vision"
+authors:
+  - family-names: "Mutallimov"
+    given-names: "Fikrat"
+license: MIT
+version: 1.0.0
+date-released: 2026-12-05

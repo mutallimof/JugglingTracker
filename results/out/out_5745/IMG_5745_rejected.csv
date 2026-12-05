@@ -1,0 +1,58 @@
+time_s,frame,why,speed_change_ms,nearest_part,distance_px,ball_width_px,leg_moving,skeleton,ball_x,ball_y
+0.17,6,too soon after the last touch,3.7,,-1,87,no,yes,626,1009
+0.57,18,too soon after the last touch,4.0,,-1,85,no,yes,552,1002
+0.67,21,too soon after the last touch,3.0,,-1,85,no,yes,550,944
+1.17,36,too soon after the last touch,5.4,,-1,88,no,yes,567,984
+1.64,50,ball path before/after not clean (missed or jumping detections),2.3,,-1,89,no,yes,459,932
+1.71,52,too soon after the last touch,5.6,,-1,90,no,yes,449,969
+2.24,68,too soon after the last touch,4.0,,-1,95,no,yes,542,953
+2.34,71,too soon after the last touch,2.6,,-1,96,no,yes,545,923
+2.67,81,ball path before/after not clean (missed or jumping detections),3.4,,-1,96,no,yes,543,978
+2.74,83,too soon after the last touch,6.0,,-1,96,no,yes,543,988
+3.31,100,too soon after the last touch,2.8,,-1,100,no,yes,605,859
+3.61,109,too soon after the last touch,3.8,,-1,103,no,yes,588,968
+3.71,112,too soon after the last touch,2.0,,-1,103,no,yes,581,916
+4.78,144,too soon after the last touch,3.3,,-1,101,no,yes,480,949
+4.88,147,too soon after the last touch,2.3,,-1,101,no,yes,472,911
+6.22,187,too soon after the last touch,3.9,,-1,87,no,yes,383,1160
+6.32,190,too soon after the last touch,2.2,,-1,86,no,yes,404,1133
+6.99,210,too soon after the last touch,2.5,,-1,73,no,yes,537,1117
+7.09,213,too soon after the last touch,2.6,,-1,75,no,yes,540,1099
+8.06,242,nobody near the ball at contact,2.0,[     653.19      1011.9],118,93,no,yes,326,978
+8.12,244,too soon after the last touch,3.6,,-1,94,no,yes,309,991
+9.46,284,ball path before/after not clean (missed or jumping detections),3.3,,-1,116,no,yes,246,1038
+9.56,287,too soon after the last touch,5.1,,-1,115,no,yes,258,993
+11.50,345,nobody near the ball at contact,2.8,[     568.53      1012.4],97,93,no,yes,358,1155
+11.57,347,too soon after the last touch,4.9,,-1,92,no,yes,351,1186
+12.87,386,too soon after the last touch,4.2,,-1,89,no,yes,340,1126
+12.97,389,too soon after the last touch,2.3,,-1,88,no,yes,336,1062
+14.07,422,too soon after the last touch,3.3,,-1,78,no,yes,316,911
+14.18,425,too soon after the last touch,2.6,,-1,77,no,yes,310,871
+15.71,471,too soon after the last touch,3.8,,-1,93,no,yes,206,1036
+15.81,474,too soon after the last touch,2.7,,-1,93,no,yes,224,1015
+16.62,498,too soon after the last touch,2.9,,-1,93,no,yes,419,1010
+17.82,534,too soon after the last touch,4.0,,-1,97,no,yes,379,1206
+17.92,537,too soon after the last touch,3.1,,-1,97,no,yes,377,1159
+18.96,568,too soon after the last touch,3.4,,-1,99,no,yes,353,986
+20.16,604,too soon after the last touch,4.3,,-1,98,no,yes,176,1077
+20.26,607,too soon after the last touch,2.4,,-1,98,no,yes,183,1009
+21.50,644,too soon after the last touch,3.3,,-1,87,no,yes,326,883
+21.60,647,too soon after the last touch,2.1,,-1,88,no,yes,334,847
+22.83,684,ball path before/after not clean (missed or jumping detections),2.6,,-1,74,no,yes,414,1014
+22.93,687,too soon after the last touch,5.8,,-1,75,no,yes,419,1016
+24.61,737,ball path before/after not clean (missed or jumping detections),3.4,,-1,87,no,yes,483,1129
+24.67,739,too soon after the last touch,5.8,,-1,87,no,yes,483,1159
+26.44,792,ball path before/after not clean (missed or jumping detections),2.6,,-1,84,no,yes,491,1049
+26.55,795,too soon after the last touch,6.4,,-1,84,no,yes,495,1058
+28.89,865,ball path before/after not clean (missed or jumping detections),3.3,,-1,78,no,yes,806,883
+28.95,867,too soon after the last touch,5.3,,-1,78,no,yes,808,930
+29.96,897,too soon after the last touch,3.7,,-1,75,no,yes,624,1065
+30.06,900,too soon after the last touch,2.1,,-1,75,no,yes,610,1041
+30.72,920,ball path before/after not clean (missed or jumping detections),2.0,,-1,78,no,yes,514,1117
+30.82,923,too soon after the last touch,6.9,,-1,77,no,yes,508,1134
+31.23,935,ball path before/after not clean (missed or jumping detections),2.9,,-1,75,no,yes,561,943
+31.29,937,too soon after the last touch,6.9,,-1,75,no,yes,568,937
+32.20,964,too soon after the last touch,3.9,,-1,90,no,yes,408,593
+32.30,967,too soon after the last touch,2.7,,-1,91,no,yes,383,584
+32.83,983,ball path before/after not clean (missed or jumping detections),2.7,,-1,97,no,yes,196,892
+32.93,986,too soon after the last touch,6.4,,-1,103,no,yes,144,942

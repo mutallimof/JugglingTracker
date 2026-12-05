@@ -1,0 +1,7 @@
+touches 45 (sure 22, unsure 23),  best streak 45,  drops 0
+streaks: [45]
+left side 17, right side 26, centre (head, chest, unknown) 2
+time between touches: median 0.62 s, fastest 0.23 s, slowest 1.73 s, steadiness 36% (lower = steadier rhythm)
+ball height above the ankle line before a touch: median 1.19 m, highest 2.56 m
+ball speed after a touch: median 10 km/h, fastest 23 km/h (rough: depends on the camera angle)
+left/right flips of the skeleton fixed: 1

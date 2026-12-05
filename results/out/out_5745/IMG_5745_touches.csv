@@ -1,0 +1,32 @@
+n,time_s,frame,body_part,distance_px,impact_ms,ball_speed_after_kmh,streak,sure
+1,0.13,5,left thigh,48,2.3,3,1,unsure
+2,0.53,17,right thigh,63,2.1,2,2,unsure
+3,1.14,35,left thigh,34,4.0,6,3,yes
+4,1.67,51,right thigh,50,4.4,7,4,unsure
+5,2.24,68,left thigh,70,2.3,1,5,unsure
+6,2.71,82,right thigh,3,5.5,11,6,yes
+7,3.28,99,head,22,2.7,3,7,unsure
+8,3.58,108,left thigh,55,2.8,3,8,unsure
+9,4.75,143,right thigh,70,2.4,2,9,unsure
+10,6.18,186,left thigh,97,2.8,1,10,unsure
+11,6.95,209,right foot,45,2.1,3,11,unsure
+12,8.09,243,left foot,12,3.0,5,12,yes
+13,9.53,286,right foot,0,6.7,15,13,yes
+14,11.53,346,right foot,0,4.2,6,14,yes
+15,12.84,385,left foot,20,3.1,4,15,yes
+16,14.04,421,right foot,43,2.3,3,16,unsure
+17,15.68,470,right foot,33,2.7,1,17,yes
+18,16.58,497,left thigh,35,2.4,3,18,yes
+19,17.79,533,right foot,35,2.6,1,19,yes
+20,18.92,567,left thigh,39,2.8,5,20,yes
+21,20.13,603,right foot,39,3.2,4,21,yes
+22,21.46,643,right thigh,47,2.5,3,22,unsure
+23,22.90,686,right foot,0,6.6,14,23,yes
+24,24.64,738,right foot,0,5.1,8,24,yes
+25,26.51,794,right foot,0,6.5,14,25,yes
+26,28.92,866,right foot,0,5.0,7,1,yes
+27,29.92,896,left foot,0,2.4,2,2,yes
+28,30.79,922,right foot,0,7.1,14,3,yes
+29,31.26,936,right foot,26,5.4,16,4,yes
+30,32.16,963,head,77,2.2,3,5,unsure
+31,32.90,985,left thigh,154,6.9,12,6,unsure

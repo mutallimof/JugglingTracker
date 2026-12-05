@@ -1,11 +1,22 @@
 # Football Tracker: solo juggling analysis with computer vision
 
+![Demo: skeleton, ball, touch labels and juggle counter](docs/images/demo.gif)
+
 Film yourself juggling a football. The program finds your **skeleton**, tracks the **ball**, detects every **touch**,
 says **which body part** touched the ball (left/right foot, thigh, chest, head), counts the **juggle streak until a drop**,
 and measures ball speed and rhythm. It draws everything on the video.
 
-**Result on my test clip** (28 s, 43 hand-labelled touches): 43/43 touches found, 43/43 body parts correct.
-These rules were tuned on that clip, so treat it as a development result, not a benchmark (see "Honest limits").
+## Results
+Scored against my hand labels (every touch checked by eye against the video, by video time):
+
+| Clip | Labelled touches | Found | Body part exactly right | Note |
+|---|---|---|---|---|
+| IMG_9790 | 43 | 43 | 43 (100 %) | development clip: the rules were tuned on it |
+| IMG_9789 | 26 | 26 | 25 (96 %) | not used for tuning |
+| IMG_5745 | 30 (+1 fake, +1 missed) | 30 | 28 (93 %) | not used for tuning; 1 fake touch shown, 1 chest touch missed |
+
+IMG_9790 is a development result, not a benchmark. The other two are the honest numbers. Tables, contact sheets and tracked
+videos of every run are in `results/`. The scores are reproducible: `python scripts/score_labels.py labels/IMG_9789.txt results/out/out_9789/IMG_9789_touches.csv`.
 
 ## How it works (short)
 1. **Pose model** (RTMPose, fallback YOLO11m-pose): 17 body points + real toes and heels per frame.
@@ -55,6 +66,11 @@ archive/                 an earlier version with the YOLO11m pose model and its 
 ## Honest limits
 - The ball detector is the generic COCO "sports ball" class; a custom-trained detector would help with blurred or hidden balls.
 - Ball speed in km/h is approximate (assumes a side-on camera and a size-5 ball).
+
+## Acknowledgements
+- [RTMPose](https://github.com/open-mmlab/mmpose/tree/main/projects/rtmpose) (OpenMMLab) and [rtmlib](https://github.com/Tau-J/rtmlib) for the body, toe and heel keypoints.
+- [Ultralytics YOLO11](https://github.com/ultralytics/ultralytics) for the ball detector and the fallback pose model.
+- The physics (Kalman filter with gravity, ballistic fit, covariance intersection) follows standard textbook methods.
 
 ## Third-party software
 This project uses [Ultralytics YOLO](https://github.com/ultralytics/ultralytics) (AGPL-3.0), [rtmlib](https://github.com/Tau-J/rtmlib) / RTMPose (Apache-2.0),

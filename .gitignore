@@ -8,13 +8,12 @@ __pycache__/
 videos/
 *.mp4
 *.mov
-out/
-out_*/
+/out/
+/out_*/
 models/*.pt
 *.pt
 *.onnx
 previews/
 _to_delete/
-archive/*/out/
-# keep the small test data
+# videos stay out everywhere (also inside results/ and archive/); tables, pictures and caches are fine
 !tests/fixtures/*
