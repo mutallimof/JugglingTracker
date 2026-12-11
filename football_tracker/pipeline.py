@@ -18,6 +18,7 @@ import numpy as np
 from . import overlay
 from .ball import BallTracker, FusedBall, PhysicsBall
 from .body import PoseSmoother, simple_label, toe_points
+from .scale import flight_scales, summarize
 from .touches import TouchDetector
 
 # ---------- settings you can tune ----------
@@ -62,6 +63,7 @@ class Session:
         self.ftrail = deque(maxlen=14)                             # trail of the drawn ball ring
         self.hist = {k: [] for k in ("raw", "kal", "phys")}        # ball estimates of every frame (comparison at the end)
         self.events = []                                           # every touch (for the statistics)
+        self.meas = []                                             # (frame, x, y, diameter) of every SEEN ball (gravity scale check)
         self.cur_apex = float("inf")                               # highest point of the current flight
         self.raw_buf, self.tiles = deque(maxlen=24), []            # --snaps: last raw frames, small pictures of each touch
         self.snapdir = f"out/{name}_snaps"
@@ -127,6 +129,8 @@ class Session:
 
         # 2. ball: Kalman filter, physics fit, fusion
         pos, measured = tracker.step(dets)
+        if tracker.last_det is not None:
+            self.meas.append((frame_i, tracker.last_det[0], tracker.last_det[1], tracker.last_det[2]))
         raw = tuple(max(dets, key=lambda d: d[3])[:2]) if dets else None  # YOLO alone: its best detection
         ph = self.phys.step(frame_i, tracker.last_det, tracker.diam, tracker.px_per_m)
         fused.step(tracker.last_det, pos, tracker.P if tracker.x is not None else None, ph, self.phys, tracker.diam, tracker.lost)
@@ -191,7 +195,7 @@ class Session:
         self.log.flush()
         apex_m = ((self.ground_y - self.cur_apex) / tracker.px_per_m
                   if (self.ground_y is not None and self.cur_apex < float("inf") and tracker.px_per_m) else None)
-        self.events.append({"n": self.touches, "t": t_s, "part": part, "sure": event["sure"], "kmh": event["speed_after"] * 3.6,
+        self.events.append({"n": self.touches, "t": t_s, "frame": event["frame"], "part": part, "sure": event["sure"], "kmh": event["speed_after"] * 3.6,
                             "streak": self.streak, "apex": apex_m})
         self.cur_apex = float("inf")
         if self.o.snaps:
@@ -305,6 +309,14 @@ class Session:
             add(f"ball height above the ankle line before a touch: median {np.median(ap):.2f} m, highest {max(ap):.2f} m")
         kmh = [e["kmh"] for e in ev]
         add(f"ball speed after a touch: median {np.median(kmh):.0f} km/h, fastest {max(kmh):.0f} km/h (rough: depends on the camera angle)")
+        sc = summarize(flight_scales(self.meas, [e["frame"] for e in self.events], self.fps))
+        if sc:
+            add(f"scale check ({sc[0]} flights): gravity says {sc[1]:.0f} px/m, ball size says {sc[2]:.0f} px/m "
+                f"(ratio {sc[3]:.2f}, spread {sc[4]:.2f}; 1.00 = the speeds in km/h are right)")
+            if sc[4] < 0.15 and not 0.8 <= sc[3] <= 1.25:
+                add(f"WARNING: the two scales disagree consistently. Possible causes: a slow-motion file (real time per frame "
+                    f"would be about {sc[3] ** 0.5:.2f}x what the program assumes), a ball that is not size 5, or a tilted camera. "
+                    f"Speeds in km/h and heights in m are not reliable for this clip.")
         add(f"left/right flips of the skeleton fixed: {self.smoother.flips}")
         open(f"out/{self.name}_stats.txt", "w", encoding="utf-8").write("\n".join(lines) + "\n")
         print(f"  statistics saved: out/{self.name}_stats.txt")

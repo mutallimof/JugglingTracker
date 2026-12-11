@@ -73,6 +73,15 @@ logic in `football_tracker/` and test it with `--replay` in seconds. That is how
 - `stats.txt`: touches, streaks, left/right, rhythm, ball height, speed.
 
 
+## 5b. Scale check from gravity
+`stats.txt` has a line `scale check`: for every free flight between two touches a gravity curve is fitted to the seen ball
+positions; its acceleration divided by 9.81 m/s^2 gives pixels per metre without using the ball size. It is compared with the
+size-based scale (ball diameter / 0.22 m). Ratio about 1.00 = speeds in km/h and heights in m are right (IMG_9790: 0.97,
+IMG_9789: 0.98). A consistent ratio far from 1 (IMG_5745: 0.25) prints a WARNING: probably a slow-motion file (real time per
+frame shorter than assumed), a ball that is not size 5, or a tilted camera. It only reports; it never changes the touches.
+Idea taken from the tennis-cv guide (calibrate from known physical quantities and cross-check), adapted to gravity.
+Not adopted after testing on the three clips: a higher confidence needed to START a ball track (no gain, one wrong body part on IMG_9790).
+
 ## 6. Results and honesty
 On `IMG_9790` (43 labelled touches) the current code finds 43/43 and labels all 43 correctly. The rules were tuned on
 exactly these labels, so this is NOT evidence for new videos: label ~30 touches of another clip to measure real accuracy.
