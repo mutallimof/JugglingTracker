@@ -17,3 +17,6 @@ previews/
 _to_delete/
 # videos stay out everywhere (also inside results/ and archive/); tables, pictures and caches are fine
 !tests/fixtures/*
+
+# private notes, stay on my laptop
+docs/FUTURE_PLANS.md

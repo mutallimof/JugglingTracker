@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football Juggling Tracker</title>
+<meta name="description" content="Counts juggling touches, names the body part for each one, and measures streaks and rhythm from a single video.">
+<style>
+  :root{
+    --bg:#0e1411; --panel:#151d18; --line:#24312a; --text:#e9efe9; --mute:#93a39a;
+    --accent:#7fe0a4; --left:#6cc7e8; --right:#f2b866; --mid:#c9a3f0;
+    --r:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+  a{color:var(--accent)}
+  .wrap{max-width:1040px;margin:0 auto;padding:28px 18px 64px}
+  header{padding:18px 0 8px}
+  h1{font-size:clamp(28px,5vw,44px);line-height:1.1;margin:0 0 10px;letter-spacing:-.02em}
+  .lead{color:var(--mute);max-width:62ch;margin:0 0 16px}
+  .links{display:flex;gap:10px;flex-wrap:wrap}
+  .btn{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;color:var(--text);text-decoration:none;font-size:14px;background:var(--panel)}
+  .btn:hover{border-color:var(--accent)}
+  .tabs{display:flex;gap:6px;margin:28px 0 16px;padding:5px;background:var(--panel);border:1px solid var(--line);border-radius:999px;width:fit-content;max-width:100%;overflow-x:auto}
+  .tab{appearance:none;border:0;background:transparent;color:var(--mute);padding:9px 16px;border-radius:999px;font:inherit;font-size:15px;cursor:pointer;white-space:nowrap}
+  .tab small{display:block;font-size:11px;opacity:.8;line-height:1.2}
+  .tab[aria-selected=true]{background:var(--accent);color:#06210f;font-weight:600}
+  .stage{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}
+  .player{background:#000;border:1px solid var(--line);border-radius:var(--r);overflow:hidden;display:flex;justify-content:center}
+  video{display:block;width:100%;max-height:78vh;background:#000}
+  .portrait video{width:auto;max-width:100%;height:min(78vh,720px)}
+  .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px}
+  .card b{display:block;font-size:30px;line-height:1.1;letter-spacing:-.02em}
+  .card span{display:block;color:var(--mute);font-size:13px;margin-top:4px}
+  .card.acc b{color:var(--accent)}
+  section.box{background:var(--panel);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+  h2{font-size:18px;margin:0 0 4px}
+  .hint{color:var(--mute);font-size:13px;margin:0 0 12px}
+  svg{width:100%;height:auto;display:block;touch-action:manipulation}
+  .tlwrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .tlwrap svg{min-width:680px}
+  .legend{display:flex;gap:16px;flex-wrap:wrap;color:var(--mute);font-size:13px;margin-top:10px}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:50%;margin-right:6px;vertical-align:-1px}
+  .legend i.hollow{background:transparent!important;border:2px solid var(--mute)}
+  .sheet img{width:100%;height:auto;border-radius:10px;display:block;border:1px solid var(--line)}
+  .note{border-left:3px solid var(--accent)}
+  .note p{margin:6px 0 0;color:var(--mute)}
+  .note p b{color:var(--text)}
+  footer{margin-top:36px;color:var(--mute);font-size:13px}
+  footer p{margin:6px 0}
+  .dot{cursor:pointer;transition:r .12s}
+  .dot:hover{r:8}
+  @media (max-width:520px){.card b{font-size:26px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Football Juggling Tracker</h1>
+    <p class="lead">Finds the ball and the player's skeleton in a single video of solo juggling, then counts every touch, names the body part, and measures streaks and rhythm.</p>
+    <div class="links">
+      <a class="btn" href="https://github.com/mutallimof/JugglingTracker">Code on GitHub</a>
+      <a class="btn" href="https://github.com/mutallimof/JugglingTracker#readme">How it works</a>
+    </div>
+  </header>
+
+  <div class="tabs" role="tablist" id="tabs"></div>
+
+  <div class="stage" id="stage">
+    <div class="player" id="player"><video id="vid" controls playsinline preload="metadata"></video></div>
+    <div class="cards" id="cards"></div>
+
+    <section class="box">
+      <h2>Touch timeline</h2>
+      <p class="hint">One dot per touch. Tap a dot to jump to that moment in the video.</p>
+      <div class="tlwrap"><svg id="tl" role="img" aria-label="Timeline of touches by body part"></svg></div>
+      <div class="legend">
+        <span><i style="background:var(--left)"></i>left side</span>
+        <span><i style="background:var(--right)"></i>right side</span>
+        <span><i style="background:var(--mid)"></i>head / chest</span>
+        <span><i class="hollow"></i>less certain touch</span>
+      </div>
+    </section>
+
+    <section class="box sheet">
+      <h2>Every touch, one frame each</h2>
+      <p class="hint">Contact sheet generated by the tracker. Open it full size in a new tab.</p>
+      <a id="sheetlink" target="_blank" rel="noopener"><img id="sheet" alt="Contact sheet with one picture per detected touch" loading="lazy"></a>
+    </section>
+
+    <section class="box note">
+      <h2>About the accuracy</h2>
+      <p id="accnote"></p>
+      <p>Ball detection uses a <b>generic detector</b> (YOLO11n, COCO "sports ball"), so a blurred or hidden ball can be missed. Ball speed is approximate and assumes a side-on camera and a size-5 ball. Clip A was used to tune the settings, so Clips B and C are the fairer test.</p>
+    </section>
+  </div>
+
+  <footer>
+    <p>Project code: MIT licence, by Fikrat Mutallimov (2026).</p>
+    <p>Built on Ultralytics YOLO (AGPL-3.0), RTMPose via rtmlib (Apache-2.0), ONNX Runtime, OpenCV and NumPy. Check their licences before commercial use.</p>
+  </footer>
+</div>
+
+<script>
+const DATA = [{"id":"9790","file":"IMG_9790","title":"Clip A","sub":"IMG_9790 \u00b7 tuning clip","acc":"100%","accnote":"body-part match on 43 hand-labelled touches. The tracker's thresholds were tuned on this clip, so treat 100% as optimistic.","cam":"landscape","touches":45,"sure":27,"unsure":18,"streak":45,"drops":0,"interval":"0.60","speed":"10","speedmax":"23","events":[[0.13,"right foot",1],[0.7,"right foot",0],[1.33,"right foot",1],[1.93,"right foot",1],[2.4,"left thigh",1],[2.83,"right thigh",0],[3.53,"left foot",0],[4.1,"right foot",1],[4.57,"left foot",0],[5.17,"right thigh",0],[5.6,"right foot",1],[6.37,"left thigh",0],[6.77,"right foot",1],[7.6,"left thigh",0],[8.07,"right foot",1],[8.97,"right thigh",0],[9.64,"left thigh",0],[10.1,"right thigh",0],[10.64,"left thigh",0],[11.14,"right thigh",1],[11.77,"left thigh",0],[12.4,"right thigh",1],[13.14,"left foot",1],[13.5,"right foot",1],[14.07,"left foot",1],[14.74,"right foot",1],[15.37,"chest",1],[15.77,"right foot",1],[16.44,"left foot",1],[17.04,"right foot",1],[17.84,"right foot",1],[18.27,"left thigh",1],[18.91,"right foot",1],[19.41,"left thigh",0],[20.07,"right foot",1],[20.71,"right thigh",0],[21.41,"right foot",1],[22.31,"right foot",1],[23.24,"right foot",1],[24.41,"right thigh",0],[24.97,"left foot",1],[25.54,"right foot",0],[26.07,"right foot",0],[27.04,"head",0],[27.61,"right foot",1]],"side":{"L":14,"R":29}},{"id":"9789","file":"IMG_9789","title":"Clip B","sub":"IMG_9789 \u00b7 held-out clip","acc":"\u224896%","accnote":"body-part match against hand labels; all 26 touches found.","cam":"landscape","touches":26,"sure":19,"unsure":7,"streak":26,"drops":0,"interval":"0.60","speed":"10","speedmax":"17","events":[[0.63,"right foot",1],[1.17,"right foot",0],[1.97,"right foot",1],[2.53,"left foot",0],[3.2,"right foot",1],[3.73,"left thigh",0],[4.44,"right foot",1],[4.87,"right foot",1],[5.67,"right thigh",0],[6.27,"left foot",1],[6.8,"right foot",1],[7.44,"left foot",0],[8.17,"right foot",1],[8.84,"left foot",1],[9.37,"right foot",1],[9.94,"left foot",0],[10.47,"right foot",1],[11.14,"left foot",1],[11.8,"right foot",1],[12.5,"left foot",1],[13.04,"right foot",1],[13.74,"left thigh",1],[14.17,"right foot",1],[14.61,"head",0],[14.97,"right thigh",1],[15.67,"left foot",1]],"side":{"L":10,"R":15}},{"id":"5745","file":"IMG_5745","title":"Clip C","sub":"IMG_5745 \u00b7 harder clip","acc":"\u224893%","accnote":"body-part match against hand labels. Blurred and partly hidden ball, one drop.","cam":"portrait","touches":31,"sure":18,"unsure":13,"streak":25,"drops":1,"interval":"1.14","speed":"4","speedmax":"16","events":[[0.13,"left thigh",0],[0.53,"right thigh",0],[1.14,"left thigh",1],[1.67,"right thigh",0],[2.24,"left thigh",0],[2.71,"right thigh",1],[3.28,"head",0],[3.58,"left thigh",0],[4.75,"right thigh",0],[6.18,"left thigh",0],[6.95,"right foot",0],[8.09,"left foot",1],[9.53,"right foot",1],[11.53,"right foot",1],[12.84,"left foot",1],[14.04,"right foot",0],[15.68,"right foot",1],[16.58,"left thigh",1],[17.79,"right foot",1],[18.92,"left thigh",1],[20.13,"right foot",1],[21.46,"right thigh",0],[22.9,"right foot",1],[24.64,"right foot",1],[26.51,"right foot",1],[28.92,"right foot",1],[29.92,"left foot",1],[30.79,"right foot",1],[31.26,"right foot",1],[32.16,"head",0],[32.9,"left thigh",0]],"side":{"L":11,"R":18}}];
+const $ = id => document.getElementById(id);
+const vid = $("vid");
+let cur = null, dur = 0, raf = 0;
+
+const PART_ORDER = ["head","chest","left thigh","right thigh","left foot","right foot"];
+const colorOf = p => p.startsWith("left") ? "var(--left)" : p.startsWith("right") ? "var(--right)" : "var(--mid)";
+
+function buildTabs(){
+  const t = $("tabs");
+  DATA.forEach((d,i) => {
+    const b = document.createElement("button");
+    b.className = "tab"; b.role = "tab"; b.id = "tab"+d.id;
+    b.innerHTML = d.title + "<small>" + d.sub.split(" · ")[1] + "</small>";
+    b.onclick = () => select(i, true);
+    t.appendChild(b);
+  });
+}
+
+function select(i, push){
+  cur = DATA[i];
+  DATA.forEach(d => $("tab"+d.id).setAttribute("aria-selected", d.id === cur.id));
+  $("player").className = "player " + cur.cam;
+  vid.pause(); vid.src = "media/" + cur.file + ".mp4"; vid.load();
+  $("cards").innerHTML = [
+    [cur.touches, "touches counted"],
+    [cur.streak, "best streak"],
+    [cur.drops, cur.drops === 1 ? "drop" : "drops"],
+    [cur.interval + " s", "median gap between touches"],
+    [cur.speed + " km/h", "median ball speed (rough)"],
+    [cur.acc, "body part correct", "acc"]
+  ].map(c => `<div class="card ${c[2]||""}"><b>${c[0]}</b><span>${c[1]}</span></div>`).join("");
+  $("sheet").src = "img/sheet_" + cur.id + ".jpg";
+  $("sheetlink").href = "img/sheet_" + cur.id + ".jpg";
+  $("accnote").innerHTML = "<b>" + cur.acc + "</b> " + cur.accnote;
+  dur = cur.events.length ? cur.events[cur.events.length-1][0] + 1 : 10;
+  drawTimeline();
+  if (push) history.replaceState(null, "", "#" + cur.id);
+}
+
+function drawTimeline(){
+  const parts = PART_ORDER.filter(p => cur.events.some(e => e[1] === p));
+  const W = 1000, rowH = 34, top = 8, left = 96, right = 16, H = top + parts.length*rowH + 34;
+  const x = t => left + (t/dur)*(W-left-right);
+  let s = `<svg id="tl" viewBox="0 0 ${W} ${H}" xmlns="http://www.w3.org/2000/svg">`;
+  parts.forEach((p,i) => {
+    const y = top + i*rowH + rowH/2;
+    s += `<line x1="${left}" x2="${W-right}" y1="${y}" y2="${y}" stroke="#24312a" stroke-width="1"/>`;
+    s += `<text x="${left-10}" y="${y+4}" text-anchor="end" fill="#93a39a" font-size="13">${p}</text>`;
+  });
+  const step = dur > 25 ? 5 : 2;
+  for (let t = 0; t <= dur; t += step){
+    s += `<text x="${x(t)}" y="${H-10}" text-anchor="middle" fill="#93a39a" font-size="12">${t}s</text>`;
+  }
+  cur.events.forEach(e => {
+    const y = top + parts.indexOf(e[1])*rowH + rowH/2, c = colorOf(e[1]);
+    s += e[2]
+      ? `<circle class="dot" data-t="${e[0]}" cx="${x(e[0])}" cy="${y}" r="6" fill="${c}"><title>${e[1]}, ${e[0].toFixed(2)} s</title></circle>`
+      : `<circle class="dot" data-t="${e[0]}" cx="${x(e[0])}" cy="${y}" r="5" fill="none" stroke="${c}" stroke-width="2"><title>${e[1]}, ${e[0].toFixed(2)} s (less certain)</title></circle>`;
+  });
+  s += `<line id="ph" x1="${left}" x2="${left}" y1="${top}" y2="${H-26}" stroke="#7fe0a4" stroke-width="2" opacity=".9"/></svg>`;
+  $("tl").outerHTML = s;
+  document.querySelectorAll(".dot").forEach(d => d.addEventListener("click", () => {
+    vid.currentTime = Math.max(0, parseFloat(d.dataset.t) - 0.4); vid.play();
+  }));
+  cur._x = x; cur._top = top; cur._bot = H - 26;
+}
+
+function tick(){
+  const ph = $("ph");
+  if (ph && cur){ const px = cur._x(Math.min(vid.currentTime, dur)); ph.setAttribute("x1", px); ph.setAttribute("x2", px); }
+  raf = requestAnimationFrame(tick);
+}
+vid.addEventListener("loadedmetadata", () => { if (vid.duration && isFinite(vid.duration)) { dur = vid.duration; drawTimeline(); } });
+tick();
+
+buildTabs();
+const start = DATA.findIndex(d => "#" + d.id === location.hash);
+select(start >= 0 ? start : 0, false);
+</script>
+</body>
+</html>
